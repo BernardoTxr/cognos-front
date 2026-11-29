@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { View, ActivityIndicator, Alert, StyleSheet, ScrollView } from "react-native";
-import PatientPicker from "../../components/PacientePicker";
+import PatientPicker, { type GameKey } from "../../components/PacientePicker";
 import GameCharts from "../../components/GameCharts";
 import { fetchPacientes } from "../../services/dashboard";
 import { Colors, Spacing } from "../../themes";
@@ -9,7 +9,7 @@ export default function DashboardScreen({ route }) {
   const terapeutaId = route.params?.terapeutaId;
   const [pacientes, setPacientes] = useState<any[]>([]);
   const [selectedPaciente, setSelectedPaciente] = useState<string | null>(null);
-  const [selectedGame, setSelectedGame] = useState<"jogodamem" | "jogodocognosmath" | "jogodabola" | "jogoreac" | "jogodowisconsin">("jogodamem");
+  const [selectedGame, setSelectedGame] = useState<GameKey>("jogodamem");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
