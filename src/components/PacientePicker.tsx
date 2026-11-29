@@ -3,7 +3,7 @@ import { View, StyleSheet } from "react-native";
 import CustomInput from "../components/Input";
 import { Colors, Spacing } from "../themes";
 
-type GameKey = "jogodamem" | "jogodabola" | "jogoreac" | "jogodowisconsin";
+export type GameKey = "jogodamem" | "jogodabola" | "jogoreac" | "jogodowisconsin" | "jogodocognosmath";
 
 interface Patient {
   user_id: string;
