@@ -52,7 +52,13 @@ const initializeCups = () => {
 };
 
 // --- COMPONENTE DE UM COPO ---
-const Cup = memo(({ cup, status, onPress }) => {
+interface CupProps {
+  cup: ReturnType<typeof initializeCups>[number];
+  status: string;
+  onPress: (cupId: number) => void;
+}
+
+const Cup = memo(({ cup, status, onPress }: CupProps) => {
   const translateY = useState(new Animated.Value(0))[0];
   const translateX = useState(new Animated.Value(cup.positionIndex * 70))[0];
 
@@ -146,7 +152,7 @@ const JogoDaBolaScreen = ({navigation}) => {
   const [ballCupId, setBallCupId] = useState(cups.find((c) => c.hasBall).id);
 
     useEffect(() => {
-      let timer: NodeJS.Timeout | null = null;
+      let timer: ReturnType<typeof setInterval> | null = null;
 
       // O temporizador roda em todos os estados de jogo após o início
       if (
