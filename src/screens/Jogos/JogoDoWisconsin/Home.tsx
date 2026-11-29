@@ -99,7 +99,12 @@ const ShapeIcon = ({ shape, color, size = 32 }) => {
 };
 
 // --- COMPONENTE DE CARTA ---
-const Card = ({ card, onPress }) => {
+interface CardProps {
+  card: { color: string; shape: string; number: number };
+  onPress?: () => void;
+}
+
+const Card = ({ card, onPress }: CardProps) => {
   const { color, shape, number } = card;
   const fillColor = COLOR_MAP[color];
 
@@ -130,7 +135,15 @@ const JogoDoWisconsinScreen = ({ navigation }) => {
   const [feedback, setFeedback] = useState(null);
   const feedbackTimerRef = useRef(null);
   const [correctInARow, setCorrectInARow] = useState(0);
-  const [stats, setStats] = useState({});
+  const [stats, setStats] = useState({
+    totalPlays: 0,
+    totalCorrect: 0,
+    totalErrors: 0,
+    perseverativeErrors: 0,
+    nonPerseverativeErrors: 0,
+    failureToMaintainSet: 0,
+    categoriesCompleted: 0,
+  });
 
   // --- INICIALIZAÇÃO ---
   const initializeGame = () => {
