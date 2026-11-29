@@ -1,6 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
 import api from "../services/api";
-import { LessonInterfaceApiData } from "../types/lessons"
 
 // Listar amigos
 export async function listFriends() {
