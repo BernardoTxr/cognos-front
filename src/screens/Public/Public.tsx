@@ -9,6 +9,8 @@ import {
 } from 'react-native';
 import styles from './styles';
 import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
+import type { AuthStackParamList } from '../../navegation/AuthStack';
 
 // --- Dados da Equipe ---
 const teamData = [
@@ -76,7 +78,7 @@ const featuresData = [
 const logoPath = require('../../assets/images/logo_horizontal.png');
 
 const Public = () => {
-  const navigation = useNavigation();
+  const navigation = useNavigation<NativeStackNavigationProp<AuthStackParamList>>();
 
   return (
     <SafeAreaView style={styles.safeArea}>
