@@ -4,7 +4,13 @@ import Login from "../screens/Auth/Login/Login";
 import SignUp from "../screens/Auth/SignUp/SignUp"
 import Public from "../screens/Public/Public";
 
-const Stack = createNativeStackNavigator();
+export type AuthStackParamList = {
+  Public: undefined;
+  Login: undefined;
+  SignUp: undefined;
+};
+
+const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 export default function AuthStack() {
   return (
