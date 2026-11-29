@@ -92,7 +92,7 @@ const JogoDaMemoriaScreen = ({ navigation }) => {
 
   // temporizador
   useEffect(() => {
-    let timer: NodeJS.Timeout | null = null;
+    let timer: ReturnType<typeof setInterval> | null = null;
     
     if (status === STATUS.PLAYING && startTime !== null) {
       timer = setInterval(() => {
