@@ -1,145 +1,77 @@
-# Cognos - Projeto PCS3643
+# Cognos
 
-## Integrantes do Grupo
+![Cognos](src/assets/images/logo_horizontal.png)
 
--   Bernardo Asztalos Teixeira
--   Beatriz Barreto Tavora
--   Hugo Spadete Arrivabene
--   Caique Granja Maia
+A hardware-and-software project developed for **PCS3643 — Software Engineering at Universidade de São Paulo**. Cognos explores how cognitive games, session records, and performance visualizations can support interaction between patients and therapists.
 
-## Descrição do Projeto
+This repository presents the **Expo / React Native frontend**. The backend is deliberately omitted from the public release; the frontend remains available to show the application, its structure, and the course project.
 
-Este repositório contém o frontend do projeto Cognos.\
-Aqui está implementada a interface da aplicação, com as telas de
-navegação para os diferentes tipos de usuário (paciente e terapeuta).
+## What we built
 
-## Execução do Projeto
+- Separate patient and therapist navigation, account, and connection flows.
+- Games covering reaction, memory, visual search, and Wisconsin-style card sorting.
+- A therapist dashboard with game-specific metrics, averages, standard deviations, and session aggregation.
+- A shared wiki with post submission and moderation flows.
+- A frontend that forms part of the broader hardware-and-software project.
 
-Backend e frontend devem rodar simultaneamente:
+The application is a **course prototype**, not a clinically validated assessment or treatment tool. The hardware implementation and backend services are outside the scope of this public frontend repository.
 
--   **Backend:** porta 8000\
--   **Frontend:** porta 8081
+## Explore the code
 
-Caso o backend não esteja rodando na porta correta (8000), é possível
-alterar a URL no arquivo `src/services/api.ts`.
+| Path | Contents |
+| --- | --- |
+| `App.tsx` | Application entry point |
+| `src/navegation/` | Authentication, patient, and therapist navigation |
+| `src/screens/Jogos/` | Game screens |
+| `src/screens/Dashboard/` | Performance dashboard |
+| `src/screens/Wiki/` | Wiki and post-submission screens |
+| `src/components/` | Shared controls, charts, and connection components |
+| `src/context/` | Authentication and application context |
+| `src/services/` | HTTP client and backend-service calls |
+| `src/themes/` | Colours, fonts, and spacing |
 
-## Como Rodar Localmente
+The stack includes TypeScript, Expo, React Native, React Navigation, TanStack Query, Axios, and React Native Chart Kit.
 
-Instale as dependências:
+## Start the frontend
 
-    npm install
+Use **Node.js 20.19.4 or newer** and npm. From the repository root:
 
-Execute:
+```sh
+npm ci
+npm run web
+```
 
-    npx expo start
+This starts the Expo SDK 54 web version. The public introduction and login screens can be viewed without a backend. For an emulator or compatible mobile development build, use `npm start`; native builds and hardware integration have not been validated in this presentation update.
 
-## Fluxo de Execução
+To generate the web bundle:
 
-------------------------------------------------------------------------
+```sh
+npm run export:web
+```
 
-# Fluxo de Telas do Paciente
+Expo writes the static files to `dist/`. The repository does not include the former Mentuca cloud-project identifiers; configuring a new native/EAS build requires your own project settings.
 
-## Autenticação
+**Backend availability:** starting the frontend does not make the full application available. Authentication, patient–therapist connections, stored game sessions, wiki content, and dashboard data require the private backend. No public backend or standalone mock mode is provided here.
 
-No topo da página, clique no botão cadastro para ir para página de Cadastro.
+For the original local setup, the backend listens on port `8000` and the frontend development server on port `8081`. The API address is configured in [`src/services/api.ts`](src/services/api.ts), currently as `http://localhost:8000/`. A physical device needs a reachable backend address rather than the device's own `localhost`.
 
-### Página de Cadastro
+## Checks and current limits
 
-Preencha todos os campos solicitados para o cadastro do usuário.\
-Ao selecionar o tipo de usuário (paciente ou terapeuta), surgirão campos
-específicos. Complete os campos relacionados ao paciente e clique no
-botão **Cadastrar**.
+Dependency installation (`npm ci`), TypeScript checking (`npm run typecheck`), and the static web export (`npm run export:web`) have been checked. A successful export validates bundling, not the backend-dependent flows.
 
-## Home
+The historical lint configuration still reports unused code and environment/global issues; `npm run lint` is not yet clean. Native builds, physical hardware communication, authentication, and patient data flows require their respective environments and have not been tested here.
 
-No campo **Conectar terapeuta**, digite o nome de um terapeuta
-(recomenda-se digitar "terapeuta"), selecione-o e clique em **Enviar
-solicitação** para solicitar a conexão.
+## Application flows
 
-## Jogos
+**Patient:** create a patient account, request a connection with a therapist, choose a game, read its instructions, and complete a session. The implemented course walkthrough includes *Encontre a Bola*, *Jogo da Reação*, *Jogo da Memória*, and *Wisconsin Card Game*.
 
-Na aba lateral, selecione **Jogos** e navegue para a página de seleção.
+**Therapist:** connect with a patient, browse or submit wiki posts, and inspect patient/game performance in the dashboard. Wiki publication requires moderator approval.
 
-Escolha um dos jogos:
-- Encontre a Bola
-- Jogo da Reação
-- Jogo da Memória
-- Wisconsin Card Game
+The *Cognos Math* screen originated in another class and was excluded from the original course testing walkthrough.
 
-Leia as instruções correspondentes e clique em **Iniciar**.\
-Jogue até a tela de conclusão da partida.
+## Team
 
-**Atenção:** o jogo *Cognos Math* foi implementado para outra disciplina
-e não pode ser testado.
-
-Na parte inferior da aba lateral, selecione **Sair** para voltar à
-página de Login.
-
-------------------------------------------------------------------------
-
-# Fluxo de Telas do Terapeuta
-
-### Página de Cadastro
-
-Preencha os campos solicitados. Ao selecionar o tipo terapeuta, surgirão
-campos específicos. Complete-os e clique em **Cadastrar**.
-
-## Home
-
-No campo **Conectar paciente**, escreva o nome do paciente criado e
-envie a solicitação de conexão.
-
-## Wiki
-
-Na aba lateral, selecione **Wiki** para acessar os conceitos publicados
-pelos terapeutas.
-
-Na aba lateral, selecione **Post Wiki** e crie um novo post: escolha um
-tópico, escreva um conceito e uma descrição, e clique em **Adicionar**.
-
-**Observação:** Como você não é admin, seu post não ficará disponível na
-Wiki. É necessário que um admin faça login e aceite o post.
-
-Na parte inferior da aba lateral, selecione **Sair** para voltar ao
-Login.
-
-------------------------------------------------------------------------
-
-# Fluxo de Telas do Terapeuta Admin
-
-### Página de Login
-
-Use as credenciais:\
-**Email:** terapeuta@usp.br\
-**Senha:** 12345678
-
-## Wiki
-
-Na aba lateral, selecione **Wiki**. Um novo campo, **Posts Pendentes**,
-estará disponível.\
-Nele estará o conceito criado anteriormente. Você pode aceitar (botão
-verde) ou negar (botão vermelho).\
-Se aceitar, o post será inserido em seu tópico correspondente; se negar,
-nada será alterado.
-
-## Dashboard
-
-Na aba lateral, selecione **Dashboard** para visualizar gráficos de
-performance dos pacientes.
-
-No dropdown **Paciente**, selecione o paciente desejado (recomenda-se
-*Paciente da Silva*, com dados mockados).
-
-No dropdown **Jogo**, selecione o jogo desejado.\
-Cada jogo possui métricas diferentes; em cada gráfico é possível
-visualizar média e desvio padrão das partidas.\
-É possível também **agregar por sessão**, agrupando dados de partidas do
-mesmo dia e exibindo novas métricas agregadas.
-
-**Observação:** Todo terapeuta tem acesso à Wiki de seus pacientes, mas
-recomendamos visualizar pelo usuário *terapeuta@usp.br*, que já possui
-dados mockados.
-
-------------------------------------------------------------------------
-
-# Fim do Fluxo de Execução
+- Bernardo Asztalos Teixeira
+- Beatriz Barreto Tavora
+- Hugo Spadete Arrivabene
+- Caique Granja Maia
